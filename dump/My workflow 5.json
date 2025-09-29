@@ -1,0 +1,136 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a12ec228-4f20-4ab4-936e-3567f815bc7c",
+      "name": "When chat message received",
+      "webhookId": "7ccf1c35-d996-459f-a8b5-bd444ed73dda"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant and will always retrieve the latest weather via the weather tool. You must pass the city name of where the user wants to get the weather from. The tool will return data about weather in that city"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "104e2afb-33fe-48eb-8726-2fe9be4ea4b6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        208
+      ],
+      "id": "b0b61326-fe54-4d83-bb7a-b32a05947167",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "uC2HPeUXONw8j4ul",
+          "name": "OpenAi account HybridAthlete"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.weatherapi.com/v1/current.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "b37ee7ff7f3d4cb69ad132718251109"
+            },
+            {
+              "name": "q",
+              "value": "={{ $fromAI('parameters1_Value', `name the city the user wants to get the weather from`, 'string') }}"
+            },
+            {
+              "name": "aqi",
+              "value": "no"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        208
+      ],
+      "id": "32e924ac-2822-4848-919d-d29ad01d986f",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ee8f8f72-235f-472b-babc-eab3f8df6e70",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "54c806b354eb22e0091b0a53497d7ac260d9a8ee95e96b7d4738777714ac7fca"
+  },
+  "id": "IEY3dYBvbR2DmVcU",
+  "tags": []
+}

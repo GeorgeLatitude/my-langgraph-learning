@@ -1,0 +1,6 @@
+pip install -U langchain
+
+langchain 
+langchain-core
+langchain-openai
+langgraph
