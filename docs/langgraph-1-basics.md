@@ -29,10 +29,10 @@
 [] Validate & handle parse errors (fallbacks)
 
 4) Tools / function calling (the “act” part)
-[] Define tools with @tool (type hints = schema)
-[] Bind tools to the model: llm.bind_tools([my_tool])
-[] Read tool_calls from the model output; execute; append results back to messages
-[] Keep tools idempotent and fast; log inputs/outputs
+✅ Define tools with @tool (type hints = schema)
+✅ Bind tools to the model: llm.bind_tools([my_tool])
+✅ Read tool_calls from the model output; execute; append results back to messages
+✅ Keep tools idempotent and fast; log inputs/outputs
 
 
 5) Retrieval / RAG (the 20% you’ll use 80% of the time)
