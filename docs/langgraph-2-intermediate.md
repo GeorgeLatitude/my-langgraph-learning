@@ -4,6 +4,8 @@
 
 ---
 
+## learn tiktoken to dynamically calculate token count before seding to ai model?
+
 ## 0) Prereqs & mental model
 - [ ] Install: `pip install langgraph langchain-core langchain-openai` (+ your vector store/tools)
 - [ ] **Graph mental model:** *state* flows through *nodes* via *edges*; nodes read/write state.

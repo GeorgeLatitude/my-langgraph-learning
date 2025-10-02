@@ -42,14 +42,18 @@
 [] Add a simple relevance filter (score threshold or top-k)
 [] Cache embeddings locally to speed up dev
 
-```py
-# docs -> retriever (pseudo)
-retriever = my_vectorstore.as_retriever(search_kwargs={"k": 4})
-rag = {
-  "context": retriever | (lambda docs: "\n\n".join(d.page_content for d in docs)),
-  "question": lambda x: x["question"]
-} | prompt | llm | StrOutputParser()
-```
+✅ Phase 1: Converting PDF to LLM readable (learn 1.7_PDF_to_MD)
+
+✅ Phase 2: Simple PDF Loading into context (learn/1.8_RAG_pdf_loading.py)
+- Load PDF as raw text (no chunking yet) (file in learn/RAG_documents directory)
+- I would like to use 
+- Simple keyword search (not semantic)
+- Basic question-answering CLI (building on top of 1.1_basics_ai_agent.py)
+
+Phase 3: Vector Store Integration (learn/1.9_RAG_vector_store.py)
+- Break documents into smaller pieces
+- Add vector database for efficient retrieval
+- Implement similarity-based retrieval
 
 6) Memory (only when needed)
 [] Prefer stateless first; add memory second

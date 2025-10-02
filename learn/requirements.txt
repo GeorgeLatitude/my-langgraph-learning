@@ -1,6 +1,8 @@
-pip install -U langchain
+pip install -U langchain pymupdf pymupdf4llm
 
-langchain 
+langchain
 langchain-core
 langchain-openai
 langgraph
+pymupdf>=1.23.0  # PyMuPDF for PDF processing and image extraction
+pymupdf4llm>=1.0.0  # PyMuPDF4LLM for markdown conversion from PDFs
