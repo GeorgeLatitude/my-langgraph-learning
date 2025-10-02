@@ -34,17 +34,6 @@
 [] Read tool_calls from the model output; execute; append results back to messages
 [] Keep tools idempotent and fast; log inputs/outputs
 
-```py
-from langchain_core.tools import tool
-
-@tool
-def get_time(city: str) -> str:
-    "Return the local time in a city."
-    ...
-
-tools = [get_time]
-agent = prompt | llm.bind_tools(tools)
-```
 
 5) Retrieval / RAG (the 20% you’ll use 80% of the time)
 [] Load chunks → embed → store (pick any vector store you like)
